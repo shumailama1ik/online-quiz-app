@@ -1,58 +1,271 @@
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
-#parent{
-display:flex;
-justify-content:center;
-align-items:center;
-height:100vh;
-background:#ADC9CA;
+
+:root {
+    --bg: #F4F6F9;
+    --panel: #FFFFFF;
+    --border: #E4E8EF;
+    --blue: #3B5BFF;
+    --blue-soft: #EDF0FF;
+    --green: #16A85C;
+    --green-soft: #E7F8EE;
+    --red: #E5484D;
+    --red-soft: #FDECEC;
+    --gold: #F5A524;
+    --text-main: #12141A;
+    --text-dim: #6B7280;
+    --radius: 18px;
 }
-.box{
-width:690px;
-height:640px;
-padding:0px 95px;
-background:#B0918F;
-border-radius:10px;
-display:flex;
-flex-direction:column;
-justify-content: center;
-box-shadow:0 10px 7px 2px rgba(59, 58, 58, 0.12);
-gap: 15px;
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
 }
-h1{
-font-size:43px;
-margin-bottom:20px;
-font-weight: 400;
+
+#parent {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 30px 16px;
 }
-ul{
-list-style:none;
+
+.box {
+    width: 640px;
+    max-width: 100%;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 36px 40px 30px;
+    box-shadow: 0 20px 45px -25px rgba(18, 20, 26, 0.18);
+    position: relative;
 }
-li{
-margin:12px 0;
-font-size:26px;
+
+.topbar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 26px;
 }
-#btn{
-background:#36424E;
-color:white;
-font-size: 26px;
-height:57px;
-width:155px;
-border:none;
-margin-top:20px;
-align-self:center;
-cursor:pointer;
+
+.qcounter {
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    color: var(--text-main);
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
 }
-.box2{
-height:80px;
-width:100%;
-background:white;
-margin-top:40px;
-box-shadow:0 10px 7px 2px rgba(59, 58, 58, 0.12);
-display: flex;
-justify-content: center;
-align-items: center;
-color: brown;
+
+.qcounter span { color: var(--blue); }
+
+.progress-track {
+    flex: 1;
+    height: 8px;
+    background: #E9ECF3;
+    border-radius: 99px;
+    overflow: hidden;
+    position: relative;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 10%;
+    background: var(--blue);
+    border-radius: 99px;
+    transition: width 0.45s cubic-bezier(.4,0,.2,1);
+}
+
+.live-score {
+    font-size: 13px;
+    color: var(--text-dim);
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.live-score span {
+    color: var(--green);
+    font-weight: 700;
+}
+
+h1#ques {
+    font-family: 'Sora', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 24px;
+    line-height: 1.35;
+}
+
+ul {
+    list-style: none;
+}
+
+li {
+    margin: 12px 0;
+}
+
+.similar {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.opt-label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    background: #FAFBFD;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    font-size: 15.5px;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.opt-label:hover {
+    border-color: var(--blue);
+    background: var(--blue-soft);
+}
+
+.opt-key {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: #EEF0F4;
+    color: var(--text-dim);
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    flex-shrink: 0;
+    transition: all 0.18s ease;
+}
+
+.similar:checked + .opt-label {
+    border-color: var(--blue);
+    background: var(--blue-soft);
+}
+
+.similar:checked + .opt-label .opt-key {
+    background: var(--blue);
+    color: white;
+}
+
+.opt-label.correct {
+    border-color: var(--green) !important;
+    background: var(--green-soft) !important;
+}
+.opt-label.correct .opt-key {
+    background: var(--green) !important;
+    color: white !important;
+}
+.opt-label.wrong {
+    border-color: var(--red) !important;
+    background: var(--red-soft) !important;
+}
+.opt-label.wrong .opt-key {
+    background: var(--red) !important;
+    color: white !important;
+}
+.opt-label.locked {
+    cursor: default;
+    pointer-events: none;
+}
+
+#btn {
+    margin-top: 26px;
+    width: 100%;
+    height: 52px;
+    border: none;
+    border-radius: 12px;
+    background: var(--blue);
+    color: white;
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.15s ease, opacity 0.2s ease;
+}
+
+#btn:hover { background: #2E4CE0; }
+#btn:active { transform: scale(0.98); }
+#btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.box2 {
+    margin-top: 22px;
+    min-height: 50px;
+    border-radius: 12px;
+    background: #F7F8FB;
+    border: 1px solid var(--border);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-dim);
+    font-size: 13.5px;
+    padding: 12px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.box2.final {
+    flex-direction: column;
+    gap: 10px;
+    padding: 26px 20px;
+    background: #FAFBFD;
+}
+
+.final h2 {
+    font-family: 'Sora', sans-serif;
+    color: var(--text-main);
+    font-size: 22px;
+}
+
+.final .grade {
+    font-family: 'Sora', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    padding: 6px 16px;
+    border-radius: 99px;
+    background: var(--gold);
+    color: #3A2400;
+    letter-spacing: 0.5px;
+}
+
+.restart-btn {
+    margin-top: 8px;
+    background: white;
+    border: 1.5px solid var(--border);
+    color: var(--text-main);
+    padding: 10px 22px;
+    border-radius: 10px;
+    font-family: 'Sora', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.restart-btn:hover {
+    border-color: var(--blue);
+    background: var(--blue-soft);
+}
+
+@media (max-width: 480px) {
+    .box { padding: 26px 20px; }
+    h1#ques { font-size: 19px; }
+    .topbar { flex-wrap: wrap; }
 }

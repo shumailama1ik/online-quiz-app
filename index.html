@@ -3,34 +3,51 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>WebDev Quiz — Elite Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div id="parent">
         <div class="box">
-        <h1 id="ques"></h1>
-        <ul>
-            <li>
-                <input type="radio" name="same" class="similar"  id="ans1">
-                <label for="op1" id="op1"></label>
-            </li> 
-            <li>
-                <input type="radio" name="same" class="similar" id="ans2">
-                <label for="op2" id="op2"></label>
-            </li>
-            <li>
-                <input type="radio" name="same" class="similar" id="ans3">
-                <label for="op3" id="op3"></label>
-            </li>
-            <li>
-                <input type="radio" name="same" class="similar" id="ans4">
-                <label for="op4" id="op4"></label>
-            </li>
-        </ul>
-        <button id="btn">SUBMIT</button>
-        <div class="box2"></div>
-    </div>
+  
+            <!-- Top bar: progress + live score -->
+            <div class="topbar">
+                <div class="qcounter"><span id="qnum">1</span> / <span id="qtotal">10</span></div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="live-score">Score: <span id="liveScore">0</span></div>
+            </div>
+
+            <h1 id="ques">Loading question...</h1>
+
+            <ul id="optList">
+                <li>
+                    <input type="radio" name="same" class="similar" id="ans1">
+                    <label for="ans1" class="opt-label" id="op1"><span class="opt-key">A</span><span class="opt-text" id="op1text"></span></label>
+                </li>
+                <li>
+                    <input type="radio" name="same" class="similar" id="ans2">
+                    <label for="ans2" class="opt-label" id="op2"><span class="opt-key">B</span><span class="opt-text" id="op2text"></span></label>
+                </li>
+                <li>
+                    <input type="radio" name="same" class="similar" id="ans3">
+                    <label for="ans3" class="opt-label" id="op3"><span class="opt-key">C</span><span class="opt-text" id="op3text"></span></label>
+                </li>
+                <li>
+                    <input type="radio" name="same" class="similar" id="ans4">
+                    <label for="ans4" class="opt-label" id="op4"><span class="opt-key">D</span><span class="opt-text" id="op4text"></span></label>
+                </li>
+            </ul>
+
+            <button id="btn">SUBMIT</button>
+
+            <div class="box2" id="box2">
+                <span id="hint">Select an option to continue</span>
+            </div>
+        </div>
     </div>
     <script src="script.js"></script>
 </body>
